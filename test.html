@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>店主审核测试</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f9f9f9; }
+        input, button { width: 100%; padding: 12px; margin: 8px 0; box-sizing: border-box; border-radius: 5px; border: 1px solid #ccc; }
+        button { background: #007bff; color: white; border: none; font-weight: bold; }
+        .box { background: white; border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        #admin-panel { display: none; border-color: red; }
+        .approve-btn { background: green; width: auto; padding: 5px 10px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>申请开店（店主端）</h3>
+        <input type="email" id="reg-email" placeholder="输入邮箱">
+        <input type="password" id="reg-password" placeholder="设置密码">
+        <input type="text" id="reg-shop-name" placeholder="输入店铺名称">
+        <button onclick="registerShop()">提交开店申请</button>
+    </div>
+
+    <div class="box">
+        <h3>登录系统</h3>
+        <input type="email" id="login-email" placeholder="输入邮箱">
+        <input type="password" id="login-password" placeholder="输入密码">
+        <button onclick="loginShop()" style="background: #28a745;">登录</button>
+    </div>
+
+    <div class="box" id="admin-panel">
+        <h3 style="color:red; margin-top:0;">👑 管理员审核中心</h3>
+        <div id="shop-list">加载中...</div>
+    </div>
+
+    <script>
+        // ⚠️⚠️ 必须修改下面这两个地方 ⚠️⚠️
+        const SUPABASE_URL = 'https://rowglnffninqgfgbaurj.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_6EL812Os8zxPhNbJzfe41w_PIApXkxO'; 
+        const ADMIN_EMAIL = '202496620@qq.com'; 
+
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function registerShop() {
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const shopName = document.getElementById('reg-shop-name').value;
+            
+            if(!email || !password || !shopName) return alert("请把信息填完整！");
+
+            const { data, error } = await supabaseClient.auth.signUp({ email, password });
+            if (error) return alert("注册失败: " + error.message);
+
+            const { error: shopError } = await supabaseClient.from('shops').insert([{
+                owner_id: data.user.id, name: shopName, status: 'pending'
+            }]);
+            if (shopError) alert("申请失败: " + shopError.message);
+            else alert("申请成功！请等待管理员审核。");
+        }
+
+        async function loginShop() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            if(!email || !password) return alert("请输入账号密码！");
+
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) return alert("登录失败: " + error.message);
+
+            if (email === ADMIN_EMAIL) {
+                document.getElementById('admin-panel').style.display = 'block';
+                loadPending();
+                return;
+            }
+
+            const { data: shop } = await supabaseClient.from('shops').select('*').eq('owner_id', data.user.id).single();
+            if (!shop) return alert("找不到店铺信息，请先申请！");
+            if (shop.status === 'pending') return alert("您的店铺正在审核中！");
+            alert("登录成功！欢迎店主：" + shop.name);
+        }
+
+        async function loadPending() {
+            const { data: shops } = await supabaseClient.from('shops').select('*').eq('status', 'pending');
+            const list = document.getElementById('shop-list');
+            if (!shops || shops.length === 0) return list.innerHTML = "暂无待审核店铺。";
+            
+            list.innerHTML = '';
+            shops.forEach(s => {
+                list.innerHTML += `
+                    <div style="margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:5px;">
+                        <b>店名：</b>${s.name} <br>
+                        <button class="approve-btn" onclick="approve(${s.id})">✅ 审核通过</button>
+                    </div>
+                `;
+            });
+        }
+
+        async function approve(id) {
+            await supabaseClient.from('shops').update({ status: 'approved' }).eq('id', id);
+            alert("已通过！");
+            loadPending();
+        }
+    </script>
+</body>
+</html>
