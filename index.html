@@ -330,9 +330,18 @@
     .comment-input-row button { border-radius: 999px; padding: 0 13px; background: var(--primary); color: #fff; font-weight: 850; font-size: 12px; }
     .product-cover { position: relative; overflow: hidden; }
     .product-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-cover img.product-media { cursor: zoom-in; }
     .product-cover > span[aria-hidden="true"] { position: relative; z-index: 1; }
     .quick-media { height: 150px; border-radius: 14px; overflow: hidden; margin-bottom: 10px; background: #f2f3f8; position: relative; }
     .quick-media img, .quick-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .quick-media-image { cursor: zoom-in; }
+    .quick-media-image::after { content: "点击看大图"; position: absolute; right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 999px; background: rgba(35,20,30,.58); color: #fff; font-size: 10px; font-weight: 850; pointer-events: none; }
+    .image-lightbox { position: fixed; inset: 0; z-index: 220; display: none; align-items: center; justify-content: center; padding: 22px; background: rgba(24,14,22,.90); }
+    .image-lightbox.show { display: flex; }
+    .image-lightbox img { max-width: 100%; max-height: calc(100dvh - 70px); object-fit: contain; border-radius: 16px; background: #fff; box-shadow: 0 18px 50px rgba(0,0,0,.42); }
+    .image-lightbox-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; font-size: 24px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+    .image-lightbox-hint { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; color: rgba(255,255,255,.76); font-size: 12px; pointer-events: none; }
+    @media (max-width: 520px) { .image-lightbox { padding: 12px; } .image-lightbox img { max-height: calc(100dvh - 56px); border-radius: 12px; } }
     .file-label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; color: var(--text); }
     .file-label input { padding: 8px; border: 1px dashed var(--line); border-radius: 12px; background: #fff; }
 
@@ -750,7 +759,7 @@
     body[data-role="customer"] #footerAdminBtn,
     body[data-role="customer"] #footerGithubBtn { display: none !important; }
     body[data-role="customer"] [data-bnav="workbench"] { display: none !important; }
-    body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .category-icon { display: none !important; }
     .category-btn { justify-content: center; }
     .product-initial { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; font-weight: 950; color: rgba(143,63,99,.55); background: linear-gradient(135deg,#ffe3ee,#fff0f6); }
@@ -826,7 +835,7 @@
       white-space: nowrap;
       border-radius: 16px !important;
     }
-    body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
     body { padding-bottom: 88px !important; }
     .chat-fab { bottom: 84px !important; }
 
@@ -1001,8 +1010,8 @@
     .activity-composer-actions input { flex: 1; min-width: 0; font-size: 12px; }
     .activity-staff-only { display: none !important; }
     body[data-staff="unlocked"] .activity-staff-only { display: inline-flex !important; }
-    .bottom-nav { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
-    body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    .bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
     @media (max-width: 760px) {
       .activity-section { padding: 14px; border-radius: 20px; }
       .activity-head { flex-direction: column; }
@@ -1352,12 +1361,12 @@
       .cp-menu-item { padding: 14px 2px; }
       .cp-menu-title { font-size: 15px; }
       .orders-page-section { padding: 10px 14px 118px; }
-      .bottom-nav { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
-      body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+      .bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+      body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
       .bottom-nav button { font-size: 11px !important; padding: 8px 2px !important; }
     }
-    .bottom-nav { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
-    body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    .bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    body[data-role="customer"] .bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
 
     /* 独立店铺广场与助手权限 */
     #shopsPage { display: none; }
@@ -2380,7 +2389,13 @@
     #chatCloseBtn:active { transform: scale(.92); }
     #chatPanel .chat-staff-bar { display: none; flex: 0 0 auto; background: rgba(255,255,255,.72) !important; border-bottom: 1px solid rgba(148,180,220,.14) !important; }
     #chatPanel .chat-staff-bar[hidden] { display: none !important; }
-    #chatPanel .chat-warning { flex: 0 0 auto; margin: 7px 14px 0 !important; padding: 5px 10px !important; border: 0 !important; border-radius: 999px !important; background: rgba(255,255,255,.62) !important; color: #8293aa !important; font-size: 10.5px !important; line-height: 1.45 !important; text-align: center; }
+    #chatPanel .chat-warning { flex: 0 0 auto; margin: 5px 10px 0 !important; padding: 4px 9px !important; border: 0 !important; border-radius: 999px !important; background: rgba(255,255,255,.62) !important; color: #8293aa !important; font-size: 10px !important; line-height: 1.35 !important; text-align: center; }
+    #chatPanel .chat-service-bar { flex: 0 0 auto; order: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 5px 10px 0; background: transparent; }
+    #chatPanel .chat-wework-bar { padding-top: 5px; }
+    .chat-wework-btn { min-width: 0; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#60a5fa,#2563eb); color: #fff; font-size: 11.5px; font-weight: 950; box-shadow: 0 5px 12px rgba(37,99,235,.20); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    .chat-wework-btn:active { transform: scale(.98); }
+    .chat-wework-setting { display: none; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(37,99,235,.28); background: rgba(255,255,255,.88); color: #1d4ed8; font-size: 11px; font-weight: 900; white-space: nowrap; cursor: pointer; }
+    body[data-staff="unlocked"] .chat-wework-setting { display: inline-flex !important; align-items: center; }
     #chatPanel .chat-messages { flex: 1 1 auto; min-height: 0; padding: 14px 12px 10px !important; gap: 12px !important; background: linear-gradient(180deg,rgba(247,251,255,.72),rgba(234,242,255,.86)) !important; order: 3; }
     #chatPanel .chat-header { order: 0; }
     #chatPanel .chat-staff-bar { order: 1; }
@@ -2424,7 +2439,11 @@
     #chatPanel.chat-more-open .chat-staff-bar { display: flex; }
     @media (max-width: 520px) {
       #chatPanel.chat-panel { right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100dvh !important; max-height: 100dvh !important; border-radius: 0 !important; }
-      #chatPanel .chat-messages { padding: 12px 10px 8px !important; }
+      #chatPanel .chat-warning { margin-left: 8px !important; margin-right: 8px !important; }
+      #chatPanel .chat-service-bar { gap: 5px; padding-left: 8px; padding-right: 8px; }
+      .chat-wework-btn { min-height: 30px; padding: 0 8px; font-size: 11px; }
+      .chat-wework-setting { min-height: 30px; padding: 0 8px; font-size: 10.5px; }
+      #chatPanel .chat-messages { padding: 8px 10px 8px !important; }
       .chat-bubble { max-width: 82%; font-size: 13px !important; }
       #chatPanel .chat-header { padding-top: max(10px, env(safe-area-inset-top)) !important; }
     }
@@ -3513,6 +3532,17 @@
       box-shadow: 0 10px 24px rgba(214, 105, 151, .10) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+    #bottomNav button {
+      position: relative;
+      z-index: 1;
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: transform .12s ease, background-color .12s ease, color .12s ease !important;
     }
     body .bottom-nav button, body[data-theme="pink"] .bottom-nav button {
       height: 38px !important;
@@ -3573,6 +3603,11 @@
     .art-empty { grid-column: 1 / -1; padding: 34px 18px; text-align: center; border-radius: 24px; background: rgba(255,255,255,.82); border: 1px dashed rgba(244,114,166,.34); color: #9a647d; }
     .art-empty h3 { margin: 0 0 8px; color: #7a3d58; font-size: 17px; }
     .art-empty p { margin: 0; font-size: 13px; line-height: 1.7; }
+    .art-card-image { width: 100%; max-height: 190px; object-fit: cover; display: block; border-radius: 16px; border: 1px solid rgba(255,255,255,.92); box-shadow: 0 8px 18px rgba(214,105,151,.10); }
+    .wb-artist-head { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+    .wb-artist-head > div { min-width: 0; }
+    .wb-artist-image { width: 52px; height: 52px; border-radius: 15px; object-fit: cover; flex: 0 0 auto; border: 1px solid rgba(255,255,255,.9); }
+    .wb-artist-perms { margin-top: 4px; color: #b84f7d; font-size: 12px; font-weight: 850; }
     @media (min-width: 761px) { .art-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 380px) { .art-grid { gap: 9px; } .art-card { padding: 12px; border-radius: 19px; } .art-card-top { grid-template-columns: 42px minmax(0, 1fr); } .art-avatar { width: 42px; height: 42px; border-radius: 15px; font-size: 18px; } }
 
@@ -3764,6 +3799,7 @@
       </div>
       <div class="nav-actions">
         <button class="ghost-btn" id="studioNavBtn" type="button" hidden>工作室</button>
+        <button class="ghost-btn" id="topFloorBtn" type="button" data-bnav="floor">二楼</button>
         <button class="ghost-btn" id="adminBtn" type="button">管理</button>
         <button class="ghost-btn" id="ordersBtn" type="button">我的订单</button>
         <button class="ghost-btn top-action-btn" id="topCartBtn" type="button" aria-label="打开购物车">购物车<span class="cart-badge" id="topCartBadge">0</span></button>
@@ -4049,7 +4085,7 @@
       <p><strong>改商品/标签/规格/媒体：</strong>在商品管理里编辑；多规格每行填写“规格名,价格,库存”，图片和视频可同时添加，也可只添加一个。</p>
       <p><strong>特价时段/视图：</strong>商品编辑里可添加多个特价时间段；商品列表/网格视图在商品搜索框右侧切换，选择会保存在本机。</p>
       <p><strong>商品管理：</strong>点右上角 ⚙️ 可在当前浏览器新增、编辑、删除商品；这些改动只保存在本机，要让所有访客看到，需要复制配置后写回 <code>index.html</code> 并重新上传。</p>
-      <p><strong>客服限制：</strong>当前客服窗是静态自动回复演示，不能真正接收消息；正式客服可接微信/QQ、表单、第三方客服插件或后端服务。</p>
+      <p><strong>客服限制：</strong>网页内聊天仍是本机演示；客服窗已支持配置企业微信客服链接，买家点击后可跳转企业微信客服。</p>
       <div class="modal-actions"><button class="primary-btn" data-close-modal="githubModalMask" type="button">我知道了</button></div>
     </section>
   </div>
@@ -4258,10 +4294,10 @@
         <button class="wb-tab" type="button" data-wb-tab="dispatch">派单算价</button>
         <button class="wb-tab active" type="button" data-wb-tab="orders">订单排单</button>
         <button class="wb-tab" type="button" data-wb-tab="customers">顾客中心</button>
-        <button class="wb-tab" type="button" data-wb-tab="artists">美工协作</button>
+        <button class="wb-tab" type="button" data-wb-tab="artists">美工/助理协作</button>
         <button class="wb-tab" type="button" data-wb-tab="finance">财务记账</button>
         <button class="wb-tab" type="button" data-wb-tab="sections">自定义分区</button>
-        <button class="wb-tab" type="button" data-wb-tab="assistants">助手权限</button>
+        <button class="wb-tab" type="button" data-wb-tab="assistants" hidden>助手权限</button>
         <button class="wb-tab" type="button" data-wb-tab="manage">经营管理</button>
       </div>
       <div class="wb-panel" data-wb-panel="manage">
@@ -4310,12 +4346,25 @@
       </div>
       <div class="wb-panel" data-wb-panel="artists">
         <form class="wb-form wb-grid" id="wbArtistForm">
-          <label>美工昵称<input id="wbArtistName" required placeholder="例如：阿蓝" /></label>
+          <label>身份<select id="wbArtistType"><option value="artist">美工</option><option value="assistant">助理</option></select></label>
+          <label>美工/助理昵称<input id="wbArtistName" required placeholder="例如：阿蓝 / 小助手" /></label>
           <label>联系方式<input id="wbArtistContact" placeholder="微信/QQ" /></label>
-          <label>分工/角色<input id="wbArtistRole" placeholder="表情包/头像/水印" /></label>
+          <label>分工/角色<input id="wbArtistRole" placeholder="表情包/头像/水印 / 订单协助" /></label>
           <label>状态<input id="wbArtistStatus" placeholder="空闲/排单中/忙碌" /></label>
+          <label style="grid-column:1 / -1">展示图片链接<input id="wbArtistImageUrl" placeholder="https://...（可选，也可直接上传图片）" /></label>
+          <label style="grid-column:1 / -1" class="file-label">上传展示图片<input id="wbArtistImageFile" type="file" accept="image/*" /></label>
+          <div class="field assistant-perm-field" id="wbArtistPermField" style="grid-column:1 / -1;display:none">
+            <label>助理权限（仅读取本协作模块）</label>
+            <div class="assistant-perm-grid">
+              <label><input type="checkbox" name="wbArtistPerm" value="products" /> 商品管理</label>
+              <label><input type="checkbox" name="wbArtistPerm" value="orders" /> 订单处理</label>
+              <label><input type="checkbox" name="wbArtistPerm" value="decor" /> 店铺装修</label>
+              <label><input type="checkbox" name="wbArtistPerm" value="members" /> 会员/充值</label>
+              <label><input type="checkbox" name="wbArtistPerm" value="finance" /> 财务流水</label>
+            </div>
+          </div>
           <label style="grid-column:1 / -1">备注<input id="wbArtistNote" placeholder="擅长风格、工期、合作说明" /></label>
-          <button class="primary-btn" type="submit">添加美工</button>
+          <button class="primary-btn" type="submit">添加美工/助理</button>
         </form>
         <div id="wbArtistList" style="margin-top:12px"></div>
       </div>
@@ -4563,6 +4612,10 @@
       <select id="chatStaffSelect"></select>
     </div>
     <div class="chat-warning">温馨提示：不太建议在平台内发送消息，卖家可能无法及时查看；重要订单请同时复制订单文本发给卖家。</div>
+    <div class="chat-service-bar chat-wework-bar">
+      <button class="chat-wework-btn" id="chatWeworkBtn" type="button">🏢 企业微信客服</button>
+      <button class="chat-wework-setting" id="chatWeworkSettingBtn" type="button" hidden>设置链接</button>
+    </div>
     <div class="chat-messages" id="chatMessages"></div>
     <div class="chat-quick" id="chatQuick">
       <button type="button" data-q="怎么下单">怎么下单</button>
@@ -4631,7 +4684,6 @@
   <nav class="bottom-nav" id="bottomNav" aria-label="底部导航">
     <button class="active" type="button" data-bnav="home">首页</button>
     <button type="button" data-bnav="catalog">商品</button>
-    <button type="button" data-bnav="floor">二楼</button>
     <button type="button" data-bnav="art">美工</button>
     <button type="button" data-bnav="album">相册</button>
     <button type="button" data-bnav="workbench">工作台</button>
@@ -4671,14 +4723,23 @@
 
   <div class="toast" id="toast"></div>
 
+  <div class="image-lightbox" id="imageLightbox" aria-hidden="true">
+    <button class="image-lightbox-close" id="imageLightboxClose" type="button" aria-label="关闭大图">×</button>
+    <img id="imageLightboxImg" alt="商品大图" />
+    <div class="image-lightbox-hint">点击空白处或右上角关闭</div>
+  </div>
+
   <script>
     // ===== 店铺配置 =====
     const SHOP = {
       name: "₌᳐ ᗜ - ᗜ ₌᳐·LX商品店",
       sellerContact: "",
-      serviceContact: "",
-      serviceLink: ""
+      workServiceLink: ""
     };
+    const WEWORK_SERVICE_KEY = "lx_shop_wework_service_url_v1";
+    let weworkServiceUrl = readStorage(WEWORK_SERVICE_KEY, "");
+    try { localStorage.removeItem("lx_shop_wechat_service_url_v1"); } catch (error) {}
+    if (weworkServiceUrl) SHOP.workServiceLink = weworkServiceUrl;
 
     // ===== 一级～四级分类：可在右上角 ⚙️ 商品管理里自定义 =====
     const DEFAULT_CATEGORIES = [
@@ -5180,7 +5241,7 @@
       quickOrder.qty = Math.max(1, Math.min(quickOrder.qty, maxQty));
       const total = typeof unitPrice === "number" ? unitPrice * quickOrder.qty : null;
       body.innerHTML = `
-        <div class="quick-media">${productMediaHtml(product)}</div>
+        <div class="quick-media ${product.image && !product.video ? "quick-media-image" : ""}">${productMediaHtml(product)}</div>
         <div class="quick-summary">
           <div>${escapeHtml(product.name)}</div>
           <strong>${typeof unitPrice === "number" ? formatMoney(unitPrice) : escapeHtml(unitPrice)}</strong>
@@ -5211,6 +5272,8 @@
         quickOrder.qty = 1;
         renderQuickOrder();
       }));
+      const quickProductImage = body.querySelector(".quick-media img");
+      if (quickProductImage) quickProductImage.addEventListener("click", () => openImageLightbox(quickProductImage.src, product.name));
       body.querySelector("[data-quick-minus]").addEventListener("click", () => { quickOrder.qty -= 1; renderQuickOrder(); });
       body.querySelector("[data-quick-plus]").addEventListener("click", () => { quickOrder.qty += 1; renderQuickOrder(); });
       body.querySelector("#quickAddBtn").addEventListener("click", event => {
@@ -5371,6 +5434,23 @@
       if (product.video) return `<video class="product-media" src="${escapeHtml(product.video)}" ${product.image ? `poster="${escapeHtml(product.image)}"` : ""} controls muted playsinline preload="metadata"></video>`;
       if (product.image) return `<img class="product-media" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />`;
       return "";
+    }
+    function openImageLightbox(src, alt = "商品大图") {
+      const lightbox = $("#imageLightbox");
+      const image = $("#imageLightboxImg");
+      if (!lightbox || !image || !src) return;
+      image.src = src;
+      image.alt = alt;
+      lightbox.classList.add("show");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+    function closeImageLightbox() {
+      const lightbox = $("#imageLightbox");
+      const image = $("#imageLightboxImg");
+      if (!lightbox) return;
+      lightbox.classList.remove("show");
+      lightbox.setAttribute("aria-hidden", "true");
+      if (image) image.removeAttribute("src");
     }
     function showToast(message) { toastEl.textContent = message; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200); }
     function getProduct(id) {
@@ -5697,6 +5777,7 @@
       function onPointerDown(event) {
         if (!eligible()) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (event.target.closest?.("#bottomNav, .bottom-nav, .shop-store-bottom-nav, .nav-actions, .topbar, button, a, input, textarea, select, label, .modal-mask, .drawer-mask, .chat-panel, .image-lightbox")) return;
         active = true;
         dragging = false;
         rawDelta = 0;
@@ -6551,6 +6632,32 @@
       if (fab) fab.classList.toggle("chat-fab-hidden", !!(chatOpen || ownerPanelOpen || shopDetailOpen));
       if (cartFab) cartFab.classList.toggle("cart-fab-hidden", !mainCatalog || chatOpen || cartOpen || ownerPanelOpen);
     }
+    function renderWeworkServiceButton() {
+      const button = $("#chatWeworkBtn");
+      if (!button) return;
+      button.textContent = weworkServiceUrl ? "🏢 企业微信客服" : "🏢 企业微信客服（待配置）";
+    }
+    function openWeworkService() {
+      if (!weworkServiceUrl) {
+        if (typeof isStaffUser === "function" && isStaffUser()) editWeworkService();
+        else showToast("企业微信客服还没配置，请先联系卖家");
+        return;
+      }
+      if (/^https?:\/\//i.test(weworkServiceUrl)) {
+        window.open(weworkServiceUrl, "_blank", "noopener,noreferrer");
+      } else {
+        copyText(weworkServiceUrl);
+      }
+    }
+    function editWeworkService() {
+      const value = prompt("粘贴企业微信客服链接（通常以 https://work.weixin.qq.com/ 开头）", weworkServiceUrl);
+      if (value === null) return;
+      weworkServiceUrl = value.trim();
+      writeStorage(WEWORK_SERVICE_KEY, weworkServiceUrl);
+      SHOP.workServiceLink = weworkServiceUrl;
+      renderWeworkServiceButton();
+      showToast(weworkServiceUrl ? "企业微信客服已保存" : "企业微信客服已清空");
+    }
     function openChat(shopId) {
       if (typeof prepareChatContext === "function") prepareChatContext(shopId);
       if (typeof renderSellerChatTools === "function") renderSellerChatTools();
@@ -6570,9 +6677,8 @@
       else if (text.includes("头像")) reply = "头像类目包含静态头像、动态头像和情侣/闺蜜头像。下单时请备注风格、参考图、文字和交付格式。";
       else if (text.includes("俱乐部") || text.includes("卡类") || text.includes("vip")) reply = "俱乐部卡类在“俱乐部卡类”类目，包含周卡/月卡、VIP卡和团队套餐；有效期、权益和使用规则建议先联系卖家确认。";
       else if (text.includes("人工") || text.includes("客服") || text.includes("微信") || text.includes("qq")) {
-        if (SHOP.serviceContact) reply = `人工客服联系方式：${SHOP.serviceContact}`;
-        else if (SHOP.serviceLink) reply = `人工客服入口：${SHOP.serviceLink}`;
-        else reply = "当前是静态演示客服，还没有配置真实微信/QQ。你可以先复制购物车或订单信息，通过原聊天窗口发给卖家；正式上线后可接入微信客服、表单或第三方客服插件。";
+        if (SHOP.workServiceLink) reply = `企业微信客服入口：${SHOP.workServiceLink}`;
+        else reply = "当前是静态演示客服，还没有配置企业微信客服链接。你可以先复制购物车或订单信息，通过原聊天窗口发给卖家；正式上线后可接入企业微信客服或第三方客服插件。";
       } else if (text.includes("订单")) {
         const draft = buildCartDraftText();
         if (draft) reply = `当前购物车草稿：\n${draft}`;
@@ -6830,14 +6936,31 @@
       });
       $("#copyProductsBtn").addEventListener("click", () => copyText(JSON.stringify(products, null, 2)));
       $("#chatFab").addEventListener("click", openChat); $("#topChatBtn").addEventListener("click", openChat); $("#chatCloseBtn").addEventListener("click", closeChat);
+      $("#chatWeworkBtn").addEventListener("click", openWeworkService);
+      $("#chatWeworkSettingBtn").addEventListener("click", editWeworkService);
+      renderWeworkServiceButton();
       $("#chatForm").addEventListener("submit", event => { event.preventDefault(); sendChatMessage($("#chatInput").value); });
       $("#chatPlusBtn")?.addEventListener("click", () => $("#chatPanel").classList.toggle("chat-more-open"));
       $("#chatQuick").querySelectorAll("[data-q]").forEach(button => button.addEventListener("click", () => sendChatMessage(button.dataset.q)));
       $("#chatClearBtn").addEventListener("click", () => { if (!confirm("确定清空当前聊天记录吗？")) return; resetChatSession(); showToast("聊天记录已清空"); });
       $("#chatCopyOrderBtn").addEventListener("click", () => { const draft = buildCartDraftText(); if (!draft) { showToast("购物车为空"); return; } copyText(draft); });
+      $("#imageLightboxClose").addEventListener("click", closeImageLightbox);
+      $("#imageLightbox").addEventListener("click", event => { if (event.target === $("#imageLightbox")) closeImageLightbox(); });
+      document.addEventListener("click", event => {
+        const productImage = event.target.closest?.(".product-cover img.product-media");
+        if (!productImage) return;
+        event.preventDefault();
+        event.stopPropagation();
+        openImageLightbox(productImage.src, productImage.alt || "商品大图");
+      });
       document.querySelectorAll("[data-close-modal]").forEach(button => button.addEventListener("click", () => closeModal(button.dataset.closeModal)));
       document.querySelectorAll(".modal-mask").forEach(mask => mask.addEventListener("click", event => { if (event.target === mask) mask.classList.remove("show"); }));
-      document.addEventListener("keydown", event => { if (event.key === "Escape") { closeCart(); closeChat(); document.querySelectorAll(".modal-mask.show").forEach(mask => mask.classList.remove("show")); } });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          if ($("#imageLightbox")?.classList.contains("show")) { closeImageLightbox(); return; }
+          closeCart(); closeChat(); document.querySelectorAll(".modal-mask.show").forEach(mask => mask.classList.remove("show"));
+        }
+      });
     }
 
     function initThemeToggle() {
@@ -6892,7 +7015,7 @@
     }
     function openWorkbench(tab = "orders") {
       if ((tab === "dispatch" || tab === "artists") && typeof studioSettings !== "undefined" && !studioSettings.enabled) {
-        showToast("派单算价和美工协作仅在开启工作室导航后显示");
+        showToast("派单算价和美工/助理协作仅在开启工作室导航后显示");
         tab = "orders";
       }
       switchWbTab(tab);
@@ -7023,26 +7146,78 @@
       customer.messages.push({ from: "owner", text, at: new Date().toLocaleString() });
       wbSave(WB_KEYS.customers, wbCustomers); renderWbCustomers();
     }
-    function addWbArtist() {
+    async function addWbArtist() {
+      const form = $("#wbArtistForm");
       const name = $("#wbArtistName").value.trim();
-      if (!name) { showToast("请填写美工昵称"); return; }
-      wbArtists.unshift({ id: wbUid("art_"), name, contact: $("#wbArtistContact").value.trim(), role: $("#wbArtistRole").value.trim(), status: $("#wbArtistStatus").value.trim() || "空闲", note: $("#wbArtistNote").value.trim(), createdAt: new Date().toLocaleString(), messages: [] });
-      wbSave(WB_KEYS.artists, wbArtists); $("#wbArtistForm").reset(); renderWbArtists(); scheduleCpLeaderboardRefresh("artist"); showToast("美工已添加");
+      if (!name) { showToast("请填写美工/助理昵称"); return; }
+      const type = $("#wbArtistType").value === "assistant" ? "assistant" : "artist";
+      const file = $("#wbArtistImageFile").files && $("#wbArtistImageFile").files[0];
+      let image = $("#wbArtistImageUrl").value.trim();
+      if (file) {
+        if (!file.type.startsWith("image/")) { showToast("请选择图片文件"); return; }
+        if (file.size > 8 * 1024 * 1024) { showToast("图片偏大，建议小于5MB；也可以改用图片链接"); return; }
+        try {
+          image = await readArtistImageAsDataURL(file, 900);
+        } catch (error) {
+          showToast("图片读取失败，请改用图片链接");
+          return;
+        }
+      }
+      const permissions = type === "assistant"
+        ? [...form.querySelectorAll('input[name="wbArtistPerm"]:checked')].map(input => input.value)
+        : [];
+      const artist = {
+        id: wbUid("art_"),
+        kind: type,
+        name,
+        contact: $("#wbArtistContact").value.trim(),
+        role: $("#wbArtistRole").value.trim(),
+        status: $("#wbArtistStatus").value.trim() || "空闲",
+        note: $("#wbArtistNote").value.trim(),
+        image,
+        permissions,
+        createdAt: new Date().toLocaleString(),
+        messages: []
+      };
+      try {
+        wbArtists.unshift(artist);
+        wbSave(WB_KEYS.artists, wbArtists);
+      } catch (error) {
+        wbArtists.shift();
+        showToast("本机存储空间不足，请改用图片链接");
+        return;
+      }
+      form.reset();
+      $("#wbArtistPermField").style.display = "none";
+      renderWbArtists();
+      scheduleCpLeaderboardRefresh("artist");
+      showToast(type === "assistant" ? "助理已添加" : "美工已添加");
     }
     function renderWbArtists() {
       const list = $("#wbArtistList");
-      if (!wbArtists.length) { list.innerHTML = `<div class="comment-empty">还没有美工好友。</div>`; return; }
-      list.innerHTML = wbArtists.map(artist => `
+      if (!wbArtists.length) { list.innerHTML = `<div class="comment-empty">还没有美工/助理资料。</div>`; return; }
+      list.innerHTML = wbArtists.map(artist => {
+        const isAssistant = artist.kind === "assistant";
+        const permLabels = isAssistant
+          ? (artist.permissions || []).map(key => SHOP_PERMISSIONS.find(item => item.key === key)?.label).filter(Boolean)
+          : [];
+        const imageHtml = artist.image ? `<img class="wb-artist-image" src="${escapeHtml(artist.image)}" alt="" />` : "";
+        const permHtml = permLabels.length ? `<div class="wb-artist-perms">权限：${permLabels.join("、")}</div>` : "";
+        return `
         <div class="wb-card" data-wb-artist-id="${artist.id}">
           <div class="wb-card-head">
-            <div><div class="wb-card-title">${escapeHtml(artist.name)} · ${escapeHtml(artist.role || "美工")}</div><div class="wb-card-meta">${escapeHtml(artist.contact || "未填联系方式")} · ${escapeHtml(artist.status || "空闲")} · ${escapeHtml(artist.note || "无备注")}</div></div>
+            <div class="wb-artist-head">
+              ${imageHtml}
+              <div><div class="wb-card-title">${escapeHtml(artist.name)} · ${escapeHtml(artist.role || (isAssistant ? "助理" : "美工"))}</div><div class="wb-card-meta">${escapeHtml(artist.contact || "未填联系方式")} · ${escapeHtml(artist.status || "空闲")} · ${escapeHtml(artist.note || "无备注")}</div>${permHtml}</div>
+            </div>
             <button class="wb-btn danger" type="button" data-wb-artist-delete="${artist.id}">删除</button>
           </div>
-          <details class="wb-chat"><summary>美工聊天（本机演示）</summary>
+          <details class="wb-chat"><summary>${isAssistant ? "助理聊天" : "美工聊天"}（本机演示）</summary>
             <div class="wb-chat-messages" data-wb-artist-messages="${artist.id}">${wbMessagesHtml(artist.messages)}</div>
             <div class="wb-chat-input"><input data-wb-artist-input="${artist.id}" placeholder="输入本机演示消息" /><button class="wb-btn" type="button" data-wb-artist-send="${artist.id}">发送</button></div>
           </details>
-        </div>`).join("");
+        </div>`;
+      }).join("");
     }
     function handleWbArtistClick(event) {
       const id = event.target.closest("[data-wb-artist-id]")?.dataset.wbArtistId;
@@ -7050,7 +7225,7 @@
       const artist = wbArtists.find(item => item.id === id);
       if (!artist) return;
       if (event.target.closest("[data-wb-artist-delete]")) {
-        if (!confirm("确定删除该美工吗？")) return;
+        if (!confirm("确定删除该美工/助理吗？")) return;
         wbArtists = wbArtists.filter(item => item.id !== id); wbSave(WB_KEYS.artists, wbArtists); renderWbArtists();
       }
       if (event.target.closest("[data-wb-artist-send]")) {
@@ -7259,6 +7434,31 @@
             const height = image.height * scale;
             ctx.drawImage(image, (size - width) / 2, (size - height) / 2, width, height);
             resolve(canvas.toDataURL("image/jpeg", 0.86));
+          };
+          image.onerror = reject;
+          image.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function readArtistImageAsDataURL(file, maxSize = 900) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(reader.error);
+        reader.onload = () => {
+          const image = new Image();
+          image.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+            const width = Math.max(1, Math.round(image.width * scale));
+            const height = Math.max(1, Math.round(image.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(image, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.84));
           };
           image.onerror = reject;
           image.src = String(reader.result);
@@ -8771,14 +8971,15 @@
     function assistantShowcaseCardHtml(assistant) {
       const name = escapeHtml(assistant.name || "助理");
       const role = escapeHtml(assistant.role || "助理");
-      const shopName = assistant.shopId ? (staffShops.find(shop => shop.id === assistant.shopId)?.name || "全部店铺") : "全部店铺";
       const permLabels = (assistant.permissions || []).map(key => SHOP_PERMISSIONS.find(item => item.key === key)?.label).filter(Boolean);
-      const note = permLabels.length ? `负责${escapeHtml(shopName)} · ${permLabels.join("、")}` : `负责${escapeHtml(shopName)} · 协助店铺日常运营`;
+      const note = permLabels.length ? `协作权限：${permLabels.join("、")}` : "协助店铺日常运营";
       const contact = escapeHtml(assistant.contact || "联系方式待补充");
+      const imageHtml = assistant.image ? `<img class="art-card-image" src="${escapeHtml(assistant.image)}" alt="${name}展示图" loading="lazy" />` : "";
       return `<article class="art-card" data-assistant-id="${escapeHtml(assistant.id)}">
+        ${imageHtml}
         <div class="art-card-top">
           <div class="art-avatar art-avatar-assistant" aria-hidden="true">${name.slice(0, 1)}</div>
-          <div class="art-name-wrap"><h3>${name}</h3><p>${role} · ${escapeHtml(shopName)}</p></div>
+          <div class="art-name-wrap"><h3>${name}</h3><p>${role}</p></div>
           <span class="art-status is-free">${role}</span>
         </div>
         <p class="art-note">${note}</p>
@@ -8792,8 +8993,9 @@
       const grid = $("#artShowcaseGrid");
       const assistantGrid = $("#assistantShowcaseGrid");
       if (!grid || !assistantGrid) return;
-      const artists = Array.isArray(wbArtists) ? wbArtists : [];
-      const assistants = Array.isArray(shopAssistants) ? shopAssistants : [];
+      const allCollaborators = Array.isArray(wbArtists) ? wbArtists : [];
+      const artists = allCollaborators.filter(artist => artist.kind !== "assistant");
+      const assistants = allCollaborators.filter(artist => artist.kind === "assistant");
       const artistCount = $("#artistShowcaseCount");
       const assistantCount = $("#assistantShowcaseCount");
       if (artistCount) artistCount.textContent = artists.length ? `${artists.length} 位` : "";
@@ -8807,7 +9009,9 @@
           const status = escapeHtml(artist.status || "空闲");
           const note = escapeHtml(artist.note || "擅长风格、工期与合作说明可联系客服确认。");
           const contact = escapeHtml(artist.contact || "联系方式待补充");
+          const imageHtml = artist.image ? `<img class="art-card-image" src="${escapeHtml(artist.image)}" alt="${name}展示图" loading="lazy" />` : "";
           return `<article class="art-card" data-artist-id="${escapeHtml(artist.id)}">
+            ${imageHtml}
             <div class="art-card-top">
               <div class="art-avatar" aria-hidden="true">${name.slice(0, 1)}</div>
               <div class="art-name-wrap"><h3>${name}</h3><p>${role}</p></div>
@@ -8822,7 +9026,7 @@
         }).join("");
       }
       if (!assistants.length) {
-        assistantGrid.innerHTML = `<div class="art-empty"><h3>暂无助理</h3><p>助理或店长资料添加后会显示在这里。</p></div>`;
+        assistantGrid.innerHTML = `<div class="art-empty"><h3>暂无助理</h3><p>在「美工/助理协作」里选择助理身份并添加后，会显示在这里。</p></div>`;
       } else {
         assistantGrid.innerHTML = assistants.map(assistantShowcaseCardHtml).join("");
       }
@@ -8835,7 +9039,7 @@
       });
       assistantGrid.querySelectorAll("[data-assistant-contact]").forEach(button => {
         button.addEventListener("click", () => {
-          const assistant = shopAssistants.find(item => item.id === button.dataset.assistantContact);
+          const assistant = wbArtists.find(item => item.id === button.dataset.assistantContact);
           showToast(assistant ? `已打开客服，可说明想联系「${assistant.name}」` : "已打开客服");
           openChat();
         });
@@ -9215,18 +9419,20 @@
       document.querySelectorAll("[data-bnav]").forEach(button => button.addEventListener("click", () => {
         const action = button.dataset.bnav;
         document.querySelectorAll("[data-bnav]").forEach(item => item.classList.toggle("active", item === button));
-        if (action === "home") openPortal();
-        if (action === "catalog") { enterShop(document.body.dataset.role || "customer"); setTimeout(() => document.querySelector("#catalog")?.scrollIntoView({ behavior: "smooth" }), 80); }
-        if (action === "floor") {
-          const openFloor = () => { if (typeof window.openPullSecondFloor === "function") window.openPullSecondFloor(); };
-          enterShop(document.body.dataset.role || "customer", { suppressNotice: true });
-          setTimeout(openFloor, 160);
-        }
-        if (action === "album") { openAlbumPage(); }
-        if (action === "art") { openArtShowcasePage(); }
-        if (action === "shops") { openShopsPage(); }
-        if (action === "mine") { openCustomerPage(); }
-        if (action === "workbench") { enterShop("owner"); openWorkbench("orders"); }
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (action === "home") openPortal();
+          if (action === "catalog") { enterShop(document.body.dataset.role || "customer"); setTimeout(() => document.querySelector("#catalog")?.scrollIntoView({ behavior: "smooth" }), 80); }
+          if (action === "floor") {
+            const openFloor = () => { if (typeof window.openPullSecondFloor === "function") window.openPullSecondFloor(); };
+            enterShop(document.body.dataset.role || "customer", { suppressNotice: true });
+            setTimeout(openFloor, 160);
+          }
+          if (action === "album") { openAlbumPage(); }
+          if (action === "art") { openArtShowcasePage(); }
+          if (action === "shops") { openShopsPage(); }
+          if (action === "mine") { openCustomerPage(); }
+          if (action === "workbench") { enterShop("owner"); openWorkbench("orders"); }
+        }));
       }));
     }
 
@@ -9950,7 +10156,7 @@
             key: artist.id,
             id: artist.id,
             name: artist.name || "美工",
-            sub: artist.role || "美工协作",
+            sub: artist.role || "美工/助理协作",
             value: round2(income),
             unit: "money",
             self
@@ -11043,6 +11249,9 @@ create policy "cloud_sync_anon_update" on public.shop_sync
       document.querySelectorAll("[data-wb-tab]").forEach(button => button.addEventListener("click", () => switchWbTab(button.dataset.wbTab)));
       $("#wbCustomerForm").addEventListener("submit", event => { event.preventDefault(); addWbCustomer(); });
       $("#wbArtistForm").addEventListener("submit", event => { event.preventDefault(); addWbArtist(); });
+      $("#wbArtistType").addEventListener("change", event => {
+        $("#wbArtistPermField").style.display = event.target.value === "assistant" ? "block" : "none";
+      });
       $("#wbFinanceForm").addEventListener("submit", event => { event.preventDefault(); addWbFinance(); });
       $("#wbSectionForm").addEventListener("submit", event => { event.preventDefault(); addWbSection(); });
       $("#wbOrderList").addEventListener("click", handleWbOrderClick);
